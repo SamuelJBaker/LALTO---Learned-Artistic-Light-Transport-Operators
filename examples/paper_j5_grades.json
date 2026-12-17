@@ -1,0 +1,59 @@
+{
+ "output_dir": "../../renders/j5",
+ "jobs": [
+  {
+   "id": "paper_j5_continuation_p_b8_f10_c084",
+   "type": "grade",
+   "denoiser": "none",
+   "exposure_ev": 0.0,
+   "inputs": {
+    "accum_exr": "../../renders/j5/paper_j5_trace_continuation_p_b8_f10_c084_accum.exr"
+   },
+   "resolution": [
+    800,
+    800
+   ],
+   "render_scale": 1.0,
+   "knobs": {
+    "value_remap": 1.2629340887069702,
+    "shadow_crush": -0.4067126214504242,
+    "saturation_vs_luminance": 1.4959073066711426,
+    "warmth": 0.7809538841247559,
+    "split_hue_axis": 0.5426238179206848,
+    "split_shadow_strength": 0.6923828125,
+    "split_highlight_strength": 0.6261759400367737,
+    "edge_policy": 2.0
+   },
+   "outputs": [
+    "ldr_png"
+   ]
+  },
+  {
+   "id": "paper_j5_continuation_p_b0_f10_c051",
+   "type": "grade",
+   "denoiser": "none",
+   "exposure_ev": 0.0,
+   "inputs": {
+    "accum_exr": "../../renders/j5/paper_j5_trace_continuation_p_b0_f10_c051_accum.exr"
+   },
+   "resolution": [
+    800,
+    800
+   ],
+   "render_scale": 1.0,
+   "knobs": {
+    "value_remap": 1.0065444707870483,
+    "shadow_crush": 0.4637783169746399,
+    "saturation_vs_luminance": 1.1600072383880615,
+    "warmth": 0.774329662322998,
+    "split_hue_axis": 0.06351012736558914,
+    "split_shadow_strength": 0.1147972121834755,
+    "split_highlight_strength": 0.29976436495780945,
+    "edge_policy": 2.0
+   },
+   "outputs": [
+    "ldr_png"
+   ]
+  }
+ ]
+}

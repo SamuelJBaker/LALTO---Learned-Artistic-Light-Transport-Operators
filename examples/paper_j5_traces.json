@@ -1,0 +1,133 @@
+{
+ "output_dir": "../../renders/j5",
+ "jobs": [
+  {
+   "camera": {
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     -3.3659293
+    ],
+    "right": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "tan_half_fovy": 0.41421356,
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "denoiser": "none",
+   "dispatch_count": 2000,
+   "env": {
+    "const": 0.0,
+    "uniform": true
+   },
+   "exposure_ev": 0.0,
+   "max_bounces": 1,
+   "render_scale": 1.0,
+   "resolution": [
+    800,
+    800
+   ],
+   "rr_min_bounces": 3,
+   "scene": "cornell",
+   "spp_per_frame": 1,
+   "type": "trace",
+   "use_mis": true,
+   "use_nee": true,
+   "view": "accumulated",
+   "id": "paper_j5_trace_continuation_p_b8_f10_c084",
+   "seed": 3948803969,
+   "outputs": [
+    "accum_exr"
+   ],
+   "knobs": {
+    "value_remap": 1.0,
+    "shadow_crush": 0.0,
+    "saturation_vs_luminance": 1.0,
+    "warmth": 0.0,
+    "split_hue_axis": 0.05999999865889549,
+    "split_shadow_strength": 0.0,
+    "split_highlight_strength": 0.0,
+    "shading_bands": 8.0,
+    "ambient_fill": 0.33337780833244324,
+    "transport_fidelity": 1.0,
+    "indirect_suppression": 0.0,
+    "edge_policy": 2.0
+   }
+  },
+  {
+   "camera": {
+    "dir": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "pos": [
+     0.0,
+     0.0,
+     -3.3659293
+    ],
+    "right": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "tan_half_fovy": 0.41421356,
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   "denoiser": "none",
+   "dispatch_count": 2000,
+   "env": {
+    "const": 0.0,
+    "uniform": true
+   },
+   "exposure_ev": 0.0,
+   "max_bounces": 1,
+   "render_scale": 1.0,
+   "resolution": [
+    800,
+    800
+   ],
+   "rr_min_bounces": 3,
+   "scene": "cornell",
+   "spp_per_frame": 1,
+   "type": "trace",
+   "use_mis": true,
+   "use_nee": true,
+   "view": "accumulated",
+   "id": "paper_j5_trace_continuation_p_b0_f10_c051",
+   "seed": 3926104053,
+   "outputs": [
+    "accum_exr"
+   ],
+   "knobs": {
+    "value_remap": 1.0,
+    "shadow_crush": 0.0,
+    "saturation_vs_luminance": 1.0,
+    "warmth": 0.0,
+    "split_hue_axis": 0.05999999865889549,
+    "split_shadow_strength": 0.0,
+    "split_highlight_strength": 0.0,
+    "shading_bands": 0.0,
+    "ambient_fill": 0.3249330222606659,
+    "transport_fidelity": 1.0,
+    "indirect_suppression": 0.0,
+    "edge_policy": 2.0
+   }
+  }
+ ]
+}

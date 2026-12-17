@@ -1,0 +1,81 @@
+{
+  "date": "2026-08-27",
+  "sources": [
+    "recovery-bar-preregistration.md (base + A1-A5, commit a75d06e)",
+    "dataset/m5/lpips_freeze/pretraining-readiness.md (+ addenda)",
+    "dataset/m5/lpips_freeze/results.json",
+    "dataset/m5/verification/m5-verification.md",
+    "dataset/m5/m5_corpus_spec.json",
+    "src/render/pathtracer/PathTracerGL.cpp:860-885 (knob registry)"
+  ],
+  "targets": {
+    "continuous": {
+      "value_remap": {"range": [0.2, 3.0], "default": 1.0, "encoding": "minmax"},
+      "shadow_crush": {"range": [-0.5, 0.9], "default": 0.0, "encoding": "minmax"},
+      "saturation_vs_luminance": {"range": [0.0, 2.0], "default": 1.0, "encoding": "minmax"},
+      "warmth": {"range": [-1.0, 1.0], "default": 0.0, "encoding": "minmax"},
+      "split_hue_axis": {"range": [0.0, 1.0], "default": 0.06, "periodic": true, "encoding": "cos_sin_2pi", "index_field_order": ["sin", "cos"]},
+      "split_shadow_strength": {"range": [0.0, 1.0], "default": 0.0, "encoding": "minmax"},
+      "split_highlight_strength": {"range": [0.0, 1.0], "default": 0.0, "encoding": "minmax"},
+      "ambient_fill": {"range": [0.0, 1.0], "default": 0.0, "encoding": "minmax"}
+    },
+    "classification": {
+      "shading_bands": {"range": [0.0, 8.0], "default": 0.0, "classes": [0, 2, 3, 4, 5, 6, 7, 8], "off_class_rule": "value < 2 -> class 0", "class_to_knob_value": {"0": 0.0, "2": 2.0, "3": 3.0, "4": 4.0, "5": 5.0, "6": 6.0, "7": 7.0, "8": 8.0}}
+    },
+    "pinned_excluded": {"transport_fidelity": 1.0, "indirect_suppression": 0.0, "edge_policy": 2.0}
+  },
+  "thresholds_mae_frac_of_range": {
+    "value_remap": 0.01,
+    "shadow_crush": 0.01,
+    "saturation_vs_luminance": 0.025,
+    "warmth": 0.01,
+    "split_hue_axis": 0.025,
+    "split_shadow_strength": 0.10,
+    "split_highlight_strength": 0.10,
+    "ambient_fill": 0.01,
+    "judged_on": "identifiability_weighted",
+    "raw_reported_alongside": true,
+    "source": "A4 frozen thresholds; A5 s5 explicitization"
+  },
+  "shading_bands_metric": {"type": "classification_accuracy", "numeric_threshold": null, "judged_via": "baseline margin + confusion matrix report", "source": "Metrics s1, A4"},
+  "defaults_control": {"exemplar": "ctrl_defaults", "per_knob_max_frac_of_range": 0.02, "bands_must_be_correct_class": true, "hue_zero_weighted_dead_region": true, "source": "base Controls, A4, A5 s7c"},
+  "identifiability": {
+    "hue_mask": {"rule": "zero-weight split_hue_axis where both split strengths < epsilon", "epsilon": 0.05, "index_field": "hue_identifiable", "source": "Metrics s2; m5_corpus_spec.json hue_epsilon"},
+    "degeneracy_mask": {"rule": "mean 8-bit luma < 16 or > 240, computed exactly as verification/image_stats.csv (Rec.709 on sRGB bytes, every-4th-pixel subsample)", "cut_low": 16, "cut_high": 240, "zero_weights": "all knobs", "source": "A5 s5"},
+    "fold_degenerate_fractions": {"train": 0.21495, "val": 0.25460, "test": 0.16715, "anchor": 0.0}
+  },
+  "aggregates": {
+    "parameter": {"formula": "mean normalized MAE over the 8 continuous targets, hue as angular error; weighted and raw variants", "source": "build spec s6 under A5 s8 delegation; recorded in bar_spec.md s4"},
+    "bands_error_rate": {"formula": "1 - accuracy, weighted and raw", "note": "conservative addition to honor 9-vector baselines clause (A1)"},
+    "fidelity": {"formula": "median LPIPS over test exemplars, judged (non-degenerate) and raw", "margin_applies": true, "note": "broad reading of base Baselines clause; author may waive at render launch; narrow alternative recorded"}
+  },
+  "baselines": {
+    "global_mean": {"continuous": "per-knob train mean (normalized units)", "hue": "circular mean (atan2 of mean sin/cos over train)", "bands": "majority class", "source": "A5 s6"},
+    "nearest_neighbor": {"distance": "L2 on 64x64 area-downsampled sRGB RGB, uint8 -> [0,1], no other preprocessing", "gallery": "all training exemplars", "predicts": "neighbor's full theta incl. bands class", "source": "A5 s6"},
+    "margin": 0.8
+  },
+  "lpips": {
+    "scorer": "dataset/m5/lpips_freeze/lpips_pairs.py (lpips 0.1.4 alex v0.1, CPU, deterministic, 800x800 full-res, alpha dropped, normalize=True)",
+    "same_scene_threshold": 0.011478639207780361,
+    "novel_scene_threshold": 0.017217958811670542,
+    "test_statistic": "median over test exemplars, judged on identifiability-weighted (non-degenerate) set; raw median reported; full distribution reported",
+    "seed_rule": "exemplar's own parent-trace seed for both sides; novel-geometry uses one fixed per-scene seed",
+    "ssim": "skimage structural_similarity, 8-bit RGB, channel_axis=-1, data_range=255, reported not gated",
+    "secondary_bar_equivalent_ratio": {"members": "results.json secondary_bar_equivalent_ratio.members (64 frozen)", "pass": "median LPIPS(theta_hat)/LPIPS(own half-delta composite) <= 1", "optional": true, "degenerate_members": 10}
+  },
+  "predictions": {
+    "a": "Spearman rank corr between per-knob judged test MAE/range and delta_visible/range positive; split strengths weakest. delta_visible/range = {value_remap:0.02, shadow_crush:0.02, saturation_vs_luminance:0.05, warmth:0.02, split_hue_axis:0.05, split_shadow_strength:0.20, split_highlight_strength:0.20, ambient_fill:0.02}",
+    "b": "hetero head mean sigma on degenerate > non-degenerate test exemplars for every chroma knob {warmth, saturation_vs_luminance, split_hue_axis, split_shadow_strength, split_highlight_strength}; not testable if twin proceeds",
+    "c": "defaults control within 2% of range per knob"
+  },
+  "training_commitments": {
+    "loss_weights_prop_to_inv_delta_visible": {"value_remap": 0.02, "shadow_crush": 0.02, "saturation_vs_luminance": 0.05, "warmth": 0.02, "split_hue_axis": 0.05, "split_shadow_strength": 0.20, "split_highlight_strength": 0.20, "ambient_fill": 0.02},
+    "weights_normalized_to_mean_1_over_continuous_set": true,
+    "hue_components_share_hue_weight": true,
+    "w_bands": 1.0,
+    "heteroscedastic_plus_mean_only_twin": true,
+    "selection": "val only; test and anchor read once after selection frozen"
+  },
+  "pending": ["novel-geometry moat metric (scene B)", "generalization gap (scene B)"],
+  "author_gaps": []
+}
