@@ -2,7 +2,7 @@
 
 Samuel James Baker IV
 
-Paper: [Technical_Samuel_Baker_2026_BS.pdf](https://samueljbaker.dev/Technical_Samuel_Baker_2026_BS.pdf)
+Paper: [Technical_Baker_Samuel_2026_BS.pdf](https://samueljbaker.dev/Technical_Baker_Samuel_2026_BS.pdf)
 
 ## What this is
 
