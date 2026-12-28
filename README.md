@@ -2,7 +2,7 @@
 
 Samuel James Baker IV
 
-Paper: [Technical_Baker_Samuel_2026_BS.pdf](https://samueljbaker.dev/Technical_Baker_Samuel_2026_BS.pdf)
+Paper: [Learned Artistic Light-Transport Operators Recovery of Rendering Parameters from a Single Image by Exact Inversion, and the Identifiability Structure That Bounds It](https://doi.org/10.18130/gjnh-yg75)
 
 ## What this is
 
